@@ -17,7 +17,7 @@ void fun1()
 void func2(){
     m2.lock();
     std::cout<<"Thread 2 locked m2"<<std::endl;
-    //sleep1ç§?
+    //sleep1Ãë
     std::this_thread::sleep_for(std::chrono::seconds(1));
     m1.lock();
     std::cout<<"Thread 2 locked m1"<<std::endl;
