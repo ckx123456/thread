@@ -17,7 +17,7 @@ void fun1()
 void func2(){
     m2.lock();
     std::cout<<"Thread 2 locked m2"<<std::endl;
-    //sleep1ç§’
+    //sleep1ç§?
     std::this_thread::sleep_for(std::chrono::seconds(1));
     m1.lock();
     std::cout<<"Thread 2 locked m1"<<std::endl;
@@ -31,5 +31,5 @@ int main(){
     std::cout<<"Finished"<<std::endl;
     return 0;
 }
-//è¿™æ®µå±•ç¤ºäº†æ­»é”çš„äº§ç”Ÿï¼Œå¦‚æžœä¸¤ä¸ªçº¿ç¨‹ä¿®æ”¹èŽ·å–èµ„æºçš„é¡ºåº
-//éƒ½å…ˆèŽ·å–m1ï¼Œå†èŽ·å–m2,å°±ä¸ä¼šäº§ç”Ÿæ­»é”
+//Õâ¶ÎÕ¹Ê¾ÁËËÀËøµÄ²úÉú£¬Èç¹ûÁ½¸öÏß³ÌÐÞ¸Ä»ñÈ¡×ÊÔ´µÄË³Ðò
+//¶¼ÏÈ»ñÈ¡m1£¬ÔÙ»ñÈ¡m2,¾Í²»»á²úÉúËÀËø
