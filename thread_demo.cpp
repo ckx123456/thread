@@ -3,6 +3,7 @@
 #include <chrono>
 #include <mutex>
 #include <vector>
+#include <condition_variable>
 using namespace std;
 
 void hello() {
@@ -92,3 +93,24 @@ int main() {
 }
 //添加锁保证每个线程不同时占用资源
 ///////////////////////////////////////////////////////////////////////////////////
+mutex mtx;
+condition_variable cv;
+bool ready = false;
+
+void worker() {
+    unique_lock<mutex> lock(mtx);
+    cv.wait(lock, []{ return ready; }); // 等待 ready 为 true
+    cout << "Worker thread runs!" << endl;
+}
+
+int main() {
+    thread t(worker);
+    this_thread::sleep_for(chrono::seconds(1));
+    {
+        lock_guard<mutex> lock(mtx);
+        ready = true;
+    }
+    cv.notify_one(); // 通知 worker
+    t.join();
+    return 0;
+}
